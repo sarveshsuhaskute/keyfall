@@ -1,7 +1,7 @@
 app,tls,key_exchange,app_data_searched,visible_on_wire,items,sizes_learned_on_wire,messages,exact_length_at_server,different_sizes,app_bytes,wire_bytes
 lockchat,TLS 1.3,X25519MLKEM768,153,0,21,21,19,19,17,44388,68837
-lockchat + padding,TLS 1.3,X25519MLKEM768,153,0,21,21,19,0,1,70012,94458
-lockshare,TLS 1.3,X25519MLKEM768,69,0,11,11,0,0,0,62968,82757
-noise,TLS 1.3,X25519MLKEM768,16,0,6,6,6,6,4,2634,11288
+lockchat + padding,TLS 1.3,X25519MLKEM768,153,0,21,21,19,0,1,70012,94457
+lockshare,TLS 1.3,X25519MLKEM768,69,0,11,11,0,0,0,62968,82789
+noise,TLS 1.3,X25519MLKEM768,16,0,6,6,6,6,4,2634,11285
 ratchet,TLS 1.3,X25519MLKEM768,30,0,10,10,10,0,3,7299,16083
-agefiles,TLS 1.3,X25519MLKEM768,3,0,3,3,0,0,0,1212,5182
+agefiles,TLS 1.3,X25519MLKEM768,3,0,3,3,0,0,0,1212,5183

@@ -1,5 +1,5 @@
 {
- "made": "2026-12-24 14:19",
+ "made": "2026-12-24 22:16",
  "quick": false,
  "machine": "Darwin arm64, Python 3.12.14",
  "scores": {
@@ -217,7 +217,7 @@
    "exact_length_at_server": 0,
    "different_sizes": 1,
    "app_bytes": 70012,
-   "wire_bytes": 94458
+   "wire_bytes": 94457
   },
   {
    "app": "lockshare",
@@ -231,7 +231,7 @@
    "exact_length_at_server": 0,
    "different_sizes": 0,
    "app_bytes": 62968,
-   "wire_bytes": 82757
+   "wire_bytes": 82789
   },
   {
    "app": "noise",
@@ -245,7 +245,7 @@
    "exact_length_at_server": 6,
    "different_sizes": 4,
    "app_bytes": 2634,
-   "wire_bytes": 11288
+   "wire_bytes": 11285
   },
   {
    "app": "ratchet",
@@ -273,57 +273,57 @@
    "exact_length_at_server": 0,
    "different_sizes": 0,
    "app_bytes": 1212,
-   "wire_bytes": 5182
+   "wire_bytes": 5183
   }
  ],
  "calls": [
   {
    "operation": "X25519 exchange",
    "plain_us": 24.2,
-   "recorded_us": 39.5,
+   "recorded_us": 39.6,
    "added_us": 15.3
   },
   {
    "operation": "Ed25519 sign",
    "plain_us": 24.1,
-   "recorded_us": 33.7,
-   "added_us": 9.6
+   "recorded_us": 33.9,
+   "added_us": 9.8
   },
   {
    "operation": "HKDF",
    "plain_us": 2.0,
-   "recorded_us": 15.3,
-   "added_us": 13.3
+   "recorded_us": 15.5,
+   "added_us": 13.5
   },
   {
    "operation": "HMAC",
-   "plain_us": 1.0,
-   "recorded_us": 11.8,
-   "added_us": 10.9
+   "plain_us": 0.9,
+   "recorded_us": 11.9,
+   "added_us": 11.0
   },
   {
    "operation": "SHA-256",
    "plain_us": 0.8,
-   "recorded_us": 9.8,
-   "added_us": 9.1
+   "recorded_us": 10.0,
+   "added_us": 9.3
   },
   {
    "operation": "Scrypt (n=2^14)",
-   "plain_us": 44602.2,
-   "recorded_us": 33058.8,
-   "added_us": -11543.4
+   "plain_us": 26451.9,
+   "recorded_us": 26193.3,
+   "added_us": -258.6
   },
   {
    "operation": "AES-GCM encrypt",
-   "plain_us": 1.7,
-   "recorded_us": 81.8,
-   "added_us": 80.1
+   "plain_us": 1.8,
+   "recorded_us": 83.7,
+   "added_us": 82.0
   },
   {
    "operation": "ChaCha20-Poly1305 encrypt",
    "plain_us": 2.0,
-   "recorded_us": 93.7,
-   "added_us": 91.6
+   "recorded_us": 97.1,
+   "added_us": 95.1
   }
  ],
  "scaling": [
@@ -331,85 +331,49 @@
    "messages": 100,
    "nodes": 701,
    "edges": 500,
-   "build_ms": 2.23,
-   "analyze_ms": 0.62
+   "build_ms": 2.76,
+   "analyze_ms": 0.65
   },
   {
    "messages": 300,
    "nodes": 2101,
    "edges": 1500,
-   "build_ms": 35.71,
-   "analyze_ms": 2.48
+   "build_ms": 10.7,
+   "analyze_ms": 4.0
   },
   {
    "messages": 1000,
    "nodes": 7001,
    "edges": 5000,
-   "build_ms": 149.81,
-   "analyze_ms": 31.44
+   "build_ms": 45.76,
+   "analyze_ms": 13.47
   },
   {
    "messages": 3000,
    "nodes": 21001,
    "edges": 15000,
-   "build_ms": 690.73,
-   "analyze_ms": 90.67
+   "build_ms": 223.12,
+   "analyze_ms": 45.32
   },
   {
    "messages": 10000,
    "nodes": 70001,
    "edges": 50000,
-   "build_ms": 1670.51,
-   "analyze_ms": 630.0
+   "build_ms": 760.04,
+   "analyze_ms": 366.84
   }
  ],
  "apps": {
   "lockchat": {
-   "plain": 0.725,
-   "recorded": 1.391
+   "plain": 0.313,
+   "recorded": 0.547
   },
   "lockshare": {
-   "plain": 0.422,
-   "recorded": 1.128
+   "plain": 0.252,
+   "recorded": 0.547
   }
  },
  "graph_sizes": {
-  "noise": {
-   "recorded_steps": [
-    176,
-    322
-   ],
-   "nodes": [
-    88,
-    167
-   ],
-   "edges": [
-    105,
-    224
-   ],
-   "messages": [
-    40,
-    60
-   ]
-  },
-  "ratchet": {
-   "recorded_steps": [
-    407,
-    407
-   ],
-   "nodes": [
-    206,
-    206
-   ],
-   "edges": [
-    249,
-    249
-   ],
-   "messages": [
-    46,
-    46
-   ]
-  },
   "lockshare": {
    "recorded_steps": [
     271,
@@ -446,6 +410,24 @@
     6
    ]
   },
+  "noise": {
+   "recorded_steps": [
+    176,
+    322
+   ],
+   "nodes": [
+    88,
+    167
+   ],
+   "edges": [
+    105,
+    224
+   ],
+   "messages": [
+    40,
+    60
+   ]
+  },
   "lockchat": {
    "recorded_steps": [
     340,
@@ -462,6 +444,24 @@
    "messages": [
     110,
     338
+   ]
+  },
+  "ratchet": {
+   "recorded_steps": [
+    407,
+    407
+   ],
+   "nodes": [
+    206,
+    206
+   ],
+   "edges": [
+    249,
+    249
+   ],
+   "messages": [
+    46,
+    46
    ]
   }
  }

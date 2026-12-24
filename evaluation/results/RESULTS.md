@@ -1,6 +1,6 @@
 # Measured results
 
-Made on 2026-12-24 14:19 with Darwin arm64, Python 3.12.14.
+Made on 2026-12-24 22:16 with Darwin arm64, Python 3.12.14.
 
 Truth comes from hand-worked answers (tiny protocols), a separate brute-force solver (random graphs) and the real attack (demo apps).
 
@@ -69,14 +69,14 @@ Median time of one call in the best of several rounds.
 
 | Operation | Plain (µs) | Recorded (µs) | Added (µs) |
 |---|---:|---:|---:|
-| X25519 exchange | 24.2 | 39.5 | 15.3 |
-| Ed25519 sign | 24.1 | 33.7 | 9.6 |
-| HKDF | 2.0 | 15.3 | 13.3 |
-| HMAC | 1.0 | 11.8 | 10.9 |
-| SHA-256 | 0.8 | 9.8 | 9.1 |
-| Scrypt (n=2^14) | 44,602.2 | 33,058.8 | -11,543.4 |
-| AES-GCM encrypt | 1.7 | 81.8 | 80.1 |
-| ChaCha20-Poly1305 encrypt | 2.0 | 93.7 | 91.6 |
+| X25519 exchange | 24.2 | 39.6 | 15.3 |
+| Ed25519 sign | 24.1 | 33.9 | 9.8 |
+| HKDF | 2.0 | 15.5 | 13.5 |
+| HMAC | 0.9 | 11.9 | 11.0 |
+| SHA-256 | 0.8 | 10.0 | 9.3 |
+| Scrypt (n=2^14) | 26,451.9 | 26,193.3 | -258.6 (within timing noise) |
+| AES-GCM encrypt | 1.8 | 83.7 | 82.0 |
+| ChaCha20-Poly1305 encrypt | 2.0 | 97.1 | 95.1 |
 
 ## Whole scenarios
 
@@ -84,8 +84,8 @@ Median wall-clock time, including starting all processes. The recorded runs also
 
 | App | Plain (s) | Recorded (s) | Added |
 |---|---:|---:|---:|
-| lockchat | 0.725 | 1.391 | 91.86% |
-| lockshare | 0.422 | 1.128 | 99.99% |
+| lockchat | 0.313 | 0.547 | 74.76% |
+| lockshare | 0.252 | 0.547 | 99.99% |
 
 ## Analysis time and graph size
 
@@ -93,11 +93,11 @@ A synthetic ratchet chat of growing length.
 
 | Messages | Nodes | Edges | Build graph (ms) | Answer one question (ms) |
 |---:|---:|---:|---:|---:|
-| 100 | 701 | 500 | 2.23 | 0.62 |
-| 300 | 2,101 | 1,500 | 35.71 | 2.48 |
-| 1,000 | 7,001 | 5,000 | 149.81 | 31.44 |
-| 3,000 | 21,001 | 15,000 | 690.73 | 90.67 |
-| 10,000 | 70,001 | 50,000 | 1,670.51 | 630.0 |
+| 100 | 701 | 500 | 2.76 | 0.65 |
+| 300 | 2,101 | 1,500 | 10.7 | 4.0 |
+| 1,000 | 7,001 | 5,000 | 45.76 | 13.47 |
+| 3,000 | 21,001 | 15,000 | 223.12 | 45.32 |
+| 10,000 | 70,001 | 50,000 | 760.04 | 366.84 |
 
 Demo app graphs, smallest to largest over all sets of fixes:
 

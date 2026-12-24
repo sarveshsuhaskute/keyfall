@@ -11,14 +11,15 @@ and must really decrypt the messages. If prediction and attack ever disagree, Ke
 ## How it works
 
 1. **Record.** The app runs normally. KeyFall notes each crypto step, but never writes keys or messages to the trace.
-2. **Capture.** A relay on this computer copies every message, as a malicious server could.
+2. **Capture.** Traffic goes through a real TLS 1.3 tunnel on this computer. KeyFall keeps two copies: what a listener on
+   the network sees, and the app's messages as a malicious server would see them.
 3. **Work it out.** You choose a disaster and a moment. KeyFall follows every key the attacker can derive.
 4. **Prove it.** The attacker process tries it for real.
 5. **Fix it.** KeyFall records the app again with each set of fixes and recommends the smallest set that helps most.
 
 Two demo apps are included: **LockChat** (group chat) and **LockShare** (file sharing). Both have weaknesses that you
-can switch off. KeyFall also records two pieces of **software written by other people**, unmodified: the DoubleRatchet
-library and the `age` file encryption command.
+can switch off. KeyFall also records three pieces of **software written by other people**, unmodified: the DoubleRatchet
+library, the Noise protocol library (WireGuard is built on the same framework) and the `age` file encryption command.
 
 ## Setup
 
@@ -73,6 +74,17 @@ closed, 2 more messages open, and then the chat heals. That is what the library 
 messages*. Healing disappears, because the stolen signing key can sign new keys in Bob's name. This part is a prediction.
 KeyFall says so, because it does not carry out such an attack.
 
+**Extra 4: the network.** Open the **Network** tab on LockChat. Someone on the same Wi-Fi sees TLS 1.3 and none of the
+app's data, but still learns the size of all 21 items. The server learns the exact length of all 19 messages. Click **Pad
+the messages and record again**: the server now learns the exact length of none.
+
+**Extra 5: every moment at once.** Open **Risk map**. In the weak app almost every cell says 19, so it hardly matters when
+the phone is stolen. After **Find smallest fix**, a second map appears underneath. Its worst cell is 5, and the numbers
+fall each time the group heals.
+
+**Extra 6: a network protocol.** Choose **New run**, then *Noise protocol library*. With the one-way handshake `N`, a
+leaked gateway opens all 6 readings. **Find smallest fix** switches to the `XX` handshake: 0 of 6 after the first session.
+
 ## Commands
 
 Run `source .venv/bin/activate` first, or write `.venv/bin/keyfall` instead of `keyfall`.
@@ -87,6 +99,9 @@ Run `source .venv/bin/activate` first, or write `.venv/bin/keyfall` instead of `
 | `keyfall analyze --device bob --active` | The same, if the thief also sends messages (prediction only) |
 | `keyfall prove --device bob --step 13` | Run the real attack |
 | `keyfall fix --disaster leaked_server` | Find the smallest fix |
+| `keyfall riskmap` | Show the exposure if the disaster happens after each step |
+| `keyfall network` | Show what the traffic gives away without any key |
+| `keyfall pcap` | Save the TLS traffic for Wireshark |
 | `keyfall report --device bob --with-fix` | Write one HTML file with everything |
 | `keyfall serve` | Open the dashboard |
 | `keyfall eval` | Run the full evaluation (about a minute) |
@@ -97,7 +112,7 @@ Run `source .venv/bin/activate` first, or write `.venv/bin/keyfall` instead of `
 ## Recording your own app
 
 Normal calls to the `cryptography` library need no changes. To capture traffic, put the relay between your client and
-your server. Here clients connect to port 9000 and the real server listens on 9001:
+your server. The traffic then also passes through the TLS tunnel, so the network view works for your app too. Here clients connect to port 9000 and the real server listens on 9001:
 
 ```bash
 keyfall run --relay 9000:9001 -- python my_app.py
@@ -122,7 +137,9 @@ included apps and with apps you own.
 
 ### Optional: a real packet capture
 
-Nothing in KeyFall needs this. It asks for your admin password, because macOS protects packet capture:
+Nothing in KeyFall needs this. `keyfall pcap` writes the TLS traffic without admin rights, with IP and TCP headers that
+KeyFall makes. A real capture needs your admin password, because macOS protects it. Everything runs on this computer, so it
+also shows the unencrypted hops on each side of the tunnel:
 
 ```bash
 sudo tcpdump -i lo0 -w lab.pcap 'tcp portrange 49152-65535'
@@ -156,19 +173,5 @@ git ignores. `make clean` deletes them. Runs without their secrets can still be 
 - [LIMITATIONS.md](LIMITATIONS.md): what KeyFall cannot do
 - [DECISIONS.md](DECISIONS.md): choices made along the way
 - [RELATED_WORK.md](RELATED_WORK.md): comparison with other tools
-- [VIVA.md](VIVA.md): 25 questions and answers
+- [VIVA.md](VIVA.md): 25 questions and answers, and more on the network features
 
-## Network features
-
-Lab traffic goes through a real TLS 1.3 tunnel, so KeyFall can compare what a listener on the network sees with what the
-server sees.
-
-- **Network** tab, or `keyfall network`: the TLS version and key exchange, and what message sizes give away. In LockChat,
-  **Pad the messages and record again** shows the length leak closing.
-- `keyfall pcap` saves the TLS traffic for Wireshark. The TLS bytes are real; KeyFall makes the IP and TCP headers.
-- **Risk map** tab, or `keyfall riskmap`: how much is exposed if the disaster happens after each step.
-- **Noise protocol** (third-party library): `keyfall scenario noise`. Its fix switches the handshake from `N` to `XX`.
-
-One limit found while building this: if an app changes a message (other than removing standard padding) and copies it
-elsewhere, KeyFall cannot follow the copy and may call it not reachable. The attack uses the same recording, so it
-would not notice.

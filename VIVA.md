@@ -1,7 +1,8 @@
 # 25 likely viva questions
 
-If they ask whether it works on code you did not write: yes, on two pieces of software. The DoubleRatchet package showed
+If they ask whether it works on code you did not write: yes, on three pieces of software. The DoubleRatchet package showed
 forward secrecy and healing, and it also revealed a mistake in KeyFall that our own apps had hidden (see DECISIONS.md).
+The Noise library showed why its one-way handshake has no forward secrecy.
 
 **1. What does KeyFall do, in one sentence?**
 It tells you which data a stolen secret exposes, when the app is safe again and what the smallest fix is, and it proves
@@ -70,7 +71,7 @@ It starts after the app has ended, with an empty environment. A sandbox blocks a
 processes. A test tries to break out, and another shows that the recipes alone open nothing.
 
 **19. What if prediction and attack disagree?**
-A red ENGINE ERROR appears. In the evaluation this happened 0 times in 24,669 item checks. To show that the check can fail, we
+A red ENGINE ERROR appears. On the demo apps this happened 0 times in 24,813 item checks. To show that the check can fail, we
 broke the engine in 14 ways. The attack noticed 13, and the hand-worked answers noticed the last one.
 
 **20. Did you break X25519?**
@@ -96,4 +97,33 @@ CRYLOGGER checks single calls against rules, while KeyFall follows keys across d
 It sees only what was run and mostly one library. The proof covers a thief who listens; a thief who also sends messages is
 only predicted. It trusts the app's reports about stored keys. Python cannot guarantee
 that deleted keys leave memory. And engine and attacker share the same recording, so a step the recorder misses could be
-missed by both.
+missed by both. One known case: if an app changes a message and copies it elsewhere, KeyFall can wrongly call it safe.
+
+## Extra questions on the network features
+
+**What can someone on the same Wi-Fi see?**
+The TLS version, the cipher suite, the key exchange group, and the size and time of every record. In the lab, none of the
+app's data was visible.
+
+**If there is TLS, why do you need end-to-end encryption?**
+TLS ends at the server. The server, or anyone who controls it, sees everything inside TLS. End-to-end encryption keeps the
+content from the server too.
+
+**Does TLS hide the length of a message?**
+No. The record is the message plus a fixed overhead. Padding hides it: with every message filled to 256 bytes, all
+ciphertexts have the same size. The cost is more bytes.
+
+**What is X25519MLKEM768?**
+A hybrid key exchange for TLS 1.3 that uses X25519 and ML-KEM-768 together. The lab's tunnel negotiated it. Someone who
+records the traffic must break both.
+
+**What did the Noise test show?**
+In pattern `N` the sender uses only the receiver's long-term key. Stealing that key later opens every message. In `XX` both
+sides add fresh keys, so the long-term keys alone open nothing; only the session in progress is exposed.
+
+**Is your `.pcap` a real capture?**
+No. The TLS bytes are real, but KeyFall wrote the IP and TCP headers, because capturing needs admin rights.
+
+**Why is the risk map of the weak app almost all the same number?**
+The group key never changes and old one-time keys are kept, so whenever a member's phone is taken, it opens nearly
+everything.

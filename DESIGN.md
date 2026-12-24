@@ -8,8 +8,9 @@
    |        |-- trace: keyed IDs, sizes, names, times      -> runs/<id>/trace.sqlite
    |        '-- vault: real bytes, owner-only              -> .keyfall-secrets/<id>/
    |
-   '-- traffic -> relay on localhost -> app server
-                     '-- a copy of every message           -> runs/<id>/capture.jsonl
+   '-- traffic -> [TLS 1.3 start] -> wire tap -> [TLS 1.3 end] -> app tap -> app server
+                                        |                          '-- the app's messages -> runs/<id>/capture.jsonl
+                                        '-- TLS records, as on a network               -> runs/<id>/wire.jsonl
 
  trace -> graph -> engine -> prediction per item ----------.
                       |                                     |
@@ -22,21 +23,22 @@
 | `keyfall/boot/sitecustomize.py` | Python loads this by itself at start-up, so the recorder is ready before the app |
 | `keyfall/hooks.py` | Recording versions of the library's classes |
 | `keyfall/recorder.py` | IDs, trace, vault, and finding where a value came from |
-| `keyfall/relay.py` | Copies traffic |
+| `keyfall/relay.py` | Runs the TLS tunnel and copies the traffic on both sides of it |
+| `keyfall/traffic.py`, `pcap.py` | What the traffic shows without keys, and the packet file |
 | `keyfall/ingest.py` | Joins all traces into SQLite and finds which values are visible in the traffic |
 | `keyfall/graph.py` | Builds the hypergraph |
 | `keyfall/engine.py` | Applies the rules, finds paths, healing time and impersonation risk |
 | `keyfall/proof.py`, `attacker.py` | Prepares the attacker's folder, the attack itself, and the checker |
 | `keyfall/fixes.py` | Smallest-fix search |
 | `keyfall/server.py`, `dashboard/` | Local API and the dashboard |
-| `labs/` | The two demo apps. KeyFall knows them only through `app.json` |
+| `labs/` | The two demo apps and the runs of third-party software. KeyFall knows them only through `app.json` |
 
 ## Attacker model
 
 The attacker:
 
-- has **all** app-level traffic, before and after the theft, as a malicious server or relay would. TLS would hide this
-  from a person on the same Wi-Fi, but not from the server
+- has **all** app-level traffic, before and after the theft, as a malicious server or relay would. TLS hides this from
+  a person on the same Wi-Fi, but not from the server. The exposure results always assume the attacker is inside TLS
 - has everything the stolen device or server held **at the chosen moment**. Secrets deleted earlier are not included
 - knows the app's source code, so constants and hard-coded keys are known (Kerckhoffs's principle)
 - only listens after the theft, unless you choose the active attacker (see below)
@@ -55,12 +57,14 @@ Each value gets the ID `HMAC-SHA256(run secret, value)`, cut to 128 bits. The ru
 and stored only in the vault. Equal values get equal IDs in every process, so a key made on one phone and used on
 another is seen as the same key. Without the run secret, nobody can test guesses against an ID.
 
-**How links are found.** The output of one step has the same ID as the input of the next. Three more cases need a
-search, which happens only in the app's own memory:
+**How links are found.** The output of one step has the same ID as the input of the next. These cases need a search,
+which happens only in the app's own memory:
 
 - a key inside a decrypted message, written as raw bytes, hex or base64
 - a slice of a longer value, such as half of a 64-byte HKDF output
-- known values joined together
+- known values joined together, including public keys and ciphertexts, as protocols do when they hash a transcript
+- a secret followed by a few counter bytes, as in many key derivations
+- a message with standard padding removed and then copied somewhere else
 
 The trace gets only the position and the encoding, not the bytes. Steps that no search can find need `keyfall.link`.
 
@@ -179,7 +183,7 @@ The attacker's folder holds only:
 
 The recipes are **not** limited to what the engine predicted. The attacker gets all of them and works out by itself
 which ones it can do. Then it ignores the recipes and tries every key-sized value it has on every ciphertext still
-closed, with both ciphers.
+closed, with every cipher it knows.
 
 **Isolation.** The attacker is a separate process, started after the app has stopped, with an empty environment. It
 does not import KeyFall. A Python audit hook that cannot be removed blocks files outside its folder, network and new
@@ -198,6 +202,31 @@ keys. The attacker still works from the healthy recording. The real attack notic
 "UNKNOWN is reported as safe", cannot be seen by an attack, because the attacker does not have the unknown key either. The
 hand-worked answers notice it. So both kinds of checks are needed.
 
+## What the network shows
+
+`keyfall/traffic.py` uses no keys. It works on the two copies of the traffic.
+
+- **On the network.** It splits the wire copy into TLS records and reads the two handshake messages that TLS 1.3 sends in
+  the open: the version, the cipher suite and the key exchange group. It searches every byte for the app's own data: each
+  long text field and each real message. It also finds, for each item, a record whose size is the message's size plus
+  TLS's 17 bytes, which shows that TLS does not hide length.
+- **At the server.** It lists what can be read without keys, such as sender and time, and the size of each ciphertext.
+  AES-GCM and ChaCha20-Poly1305 add exactly 16 bytes, so the message length follows, unless the app pads.
+
+The search on the wire can fail: a test gives it the unencrypted copy instead, and it then finds the data.
+
+**The packet file.** The TLS bytes are the real ones. KeyFall builds the IP and TCP headers around them, with correct
+checksums. It is a reconstruction, not a packet capture.
+
+## Risk map
+
+The same question, asked for every device after every step. Each cell is one full analysis, not an estimate.
+
+## What counts as data
+
+Protocols encrypt things that are not user data. Encrypted empty handshake payloads and encrypted public keys are not
+listed as items.
+
 ## Smallest fix
 
 Each app lists its fixes in `app.json`. KeyFall tries each alone, then pairs, then threes. Each time it records the
@@ -212,12 +241,17 @@ messages, and a Scrypt passphrase backup instead of a key the server can recover
 (disappearing messages), except pinned messages until the next backup. A fifth fix, the hybrid exchange, uses X25519 and
 ML-KEM-768 for every key delivery and joins both secrets in one HKDF. One-time public keys are signed by their owner.
 
+**Padding** is a sixth, separate option. It fills every message to 256 bytes. It hides lengths, not keys, so it is not part
+of the fix search, and a test checks that it changes no exposure answer.
+
 **LockShare.** One folder key plus a salt gives each file key. Fixes: new folder key when access ends; one random key
 per file sent to one-time download keys; and a recovery key made from a server secret **and** a user code.
 
 **Software by other people.** `labs/ratchet` uses the DoubleRatchet package from PyPI with its recommended AES-CBC and HMAC
 settings. Our part only picks options, moves messages and reports the package's saved state. `labs/agefiles` runs the `age`
-command from PyPI as a user would, with no KeyFall calls at all.
+command from PyPI as a user would, with no KeyFall calls at all. `labs/noise` uses the noiseprotocol package from PyPI. Its
+`N` handshake uses only the receiver's long-term key, and `XX` adds fresh keys from both sides, which the fix search finds.
+Our script declares one value to KeyFall as public: the starting hash, which the library builds from the protocol name.
 
 ## Safety
 

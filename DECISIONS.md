@@ -21,6 +21,11 @@ Choices made where the task left room, and why.
 - **More recording than first planned:** ML-KEM, AES-CBC, AES-CTR, Fernet, and the X25519 function of PyNaCl. Software
   written by other people needed them.
 - **A single repeated byte, such as 32 zero bytes, counts as public.** Anyone would guess it.
+- **Three more searches for the Noise library:** ciphertexts inside joined values, a secret followed by counter bytes, and
+  public transcript hashes used as associated data (no warning for these).
+- **Padding removal is followed.** With padding switched on, a leaked server's backup no longer seemed to hold the pinned
+  messages, so KeyFall called them safe, and the attack "agreed". Comparing runs with and without padding showed it. Standard
+  padding is now followed. Other changes to a message are still missed, see LIMITATIONS.md.
 
 ## Engine
 
@@ -37,6 +42,9 @@ Choices made where the task left room, and why.
 - **A peer that was not recorded** has an unknown private key, so data behind it is UNKNOWN.
 - **A removed member** also keeps secrets it only used and never stored.
 - **Time is chosen in steps.** The disaster happens just after a step has finished. This makes runs comparable.
+- **Public keys and ciphertexts are not listed as stolen secrets.** The attacker gets them from the traffic anyway.
+- **Empty payloads and encrypted public keys are not items.** Noise handshakes send them, and counting them would inflate
+  every result.
 
 ## Proof
 
@@ -53,6 +61,16 @@ Choices made where the task left room, and why.
 - **One-time and shared public keys are signed** in both apps. Before, a bad server could have swapped them without a theft.
 - **`age` runs with an empty home folder,** so it never touches the real SSH keys of the person running the lab.
 
+## Network
+
+- **A tunnel instead of TLS inside the apps.** The relay adds TLS 1.3 around the lab traffic, so the apps, including the
+  third-party ones, stay unchanged.
+- **Two copies of the traffic.** The exposure engine still works on the copy inside TLS, so its meaning did not change.
+- **The packet file is built, not captured,** because capturing needs admin rights. Tests check that `tcpdump` reads it and
+  that the checksums are correct.
+- **Padding is not a fix in the fix search.** It reduces no exposure, so it could never be chosen. It is shown in the Network
+  view.
+
 ## Fix search
 
 - UNKNOWN counts as exposed when sets of fixes are compared.
@@ -64,7 +82,8 @@ Choices made where the task left room, and why.
   on paper for three protocols: two had the theft one step too late, and one used "healed" where nothing had been exposed
   after the theft. The answers were corrected, not the engine.
 - Of the eight protocols added later, all answers were right at the first comparison except one. The Fernet case showed a gap
-  in the recorder, because newer library versions run Fernet in compiled code. The recorder was fixed, not the answer.
+  in the recorder, because newer library versions run Fernet in compiled code. The recorder was fixed, not the answer. The
+  two protocols added after that were right at the first comparison.
 - **All sets of up to three fixes** are attacked for the main LockChat script, and single fixes for the shorter one, so that
   the evaluation stays near one minute.
 - **The brute-force solver had two mistakes**, both found by comparing with the engine. It credited a device with values

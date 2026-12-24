@@ -68,6 +68,20 @@ An attacker can store encrypted traffic today and decrypt it after a future brea
 KeyFall's *broken algorithm* disaster shows the result of such an attack on one app. It says nothing about when, or if,
 X25519 will be broken.
 
+## Transport security and traffic analysis
+
+- **TLS 1.3** states that it does not hide the length of the data it sends, and that endpoints can pad records against
+  traffic analysis [13]. It also warns that length and timing of encrypted packets give information away. KeyFall measures
+  this for one run.
+- **RFC 10024** defines the X25519MLKEM768 key exchange for TLS 1.3 [14], which the lab tunnel negotiates.
+
+## The Noise framework
+
+The Noise specification says of its one-way handshakes that if the recipient's long-term private key is compromised, even
+later, the payload can be decrypted [15]. KeyFall shows exactly that for pattern `N`, and shows the difference when both
+sides add fresh keys in `XX`. WireGuard uses a Noise handshake, `Noise_IK` [16]. KeyFall did not test WireGuard or the `IK`
+pattern. The library that was recorded is noiseprotocol [17]; the other recorded file tool is `age` [12].
+
 ## Sources
 
 1. L. Piccolboni, G. Di Guglielmo, L. P. Carloni, S. Sethumadhavan. *CRYLOGGER: Detecting Crypto Misuses Dynamically.*
@@ -90,3 +104,11 @@ X25519 will be broken.
 11. T. Henkes (Syndace). *DoubleRatchet* 1.3.0, Python package, source code read in part.
     https://pypi.org/project/DoubleRatchet/
 12. J. Lieb. *age* (pyage) 0.5.1, Python package, source code read in part. https://github.com/jojonas/pyage
+13. E. Rescorla. *RFC 8446: The Transport Layer Security (TLS) Protocol Version 1.3.* 2018, read in part.
+    https://www.rfc-editor.org/rfc/rfc8446.html
+14. K. Kwiatkowski, P. Kampanakis, B. E. Westerbaan, D. Stebila. *RFC 10024: Post-Quantum Traditional (PQ/T) Hybrid Key
+    Agreement Mechanisms for TLS 1.3.* August 2026, read in part. https://datatracker.ietf.org/doc/rfc10024/
+15. T. Perrin. *The Noise Protocol Framework*, revision 34, 2018, read in part. https://noiseprotocol.org/noise.html
+16. *WireGuard: Protocol & Cryptography*, read in part. https://www.wireguard.com/protocol/
+17. P. Lizonczyk. *noiseprotocol* 0.3.1, Python package, source code read in part.
+    https://github.com/plizonczyk/noiseprotocol
