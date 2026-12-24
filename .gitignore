@@ -1,0 +1,13 @@
+# Lab secrets: real keys and plaintext from lab runs. Never commit these.
+.keyfall-secrets/
+runs/
+
+.venv/
+__pycache__/
+*.egg-info/
+build/
+.pytest_cache/
+.hypothesis/
+node_modules/
+dashboard/dist/
+.DS_Store

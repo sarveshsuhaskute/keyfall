@@ -1,0 +1,44 @@
+{
+  "id": "lockshare",
+  "name": "LockShare",
+  "about": "Encrypted folder sharing. One folder key opens every file in the weak setup.",
+  "command": ["{python}", "-m", "labs.lockshare.main", "--scenario", "{scenario}", "--options", "{options}"],
+  "weak_options": {
+    "rotate_on_revoke": false,
+    "file_keys": "folder",
+    "recovery": "server"
+  },
+  "weaknesses": [
+    "The folder key stays the same after someone loses access",
+    "One long-lived folder key opens every file",
+    "The server alone can open the recovery package"
+  ],
+  "fixes": [
+    {
+      "id": "rotate_on_revoke",
+      "name": "New folder key when access ends",
+      "about": "Make a new folder key when a person is revoked and send it only to the others.",
+      "options": { "rotate_on_revoke": true }
+    },
+    {
+      "id": "one_time_file_keys",
+      "name": "One key per file, sent to one-time keys",
+      "about": "Each file gets its own random key. It is sent to a download key that is deleted after one use.",
+      "options": { "file_keys": "one_time" }
+    },
+    {
+      "id": "split_recovery",
+      "name": "Recovery needs the server and the user",
+      "about": "The recovery key is made from a server secret and a user recovery code together.",
+      "options": { "recovery": "split" }
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "project_folder",
+      "name": "A project folder",
+      "about": "Four people share files. One of them loses access half way.",
+      "suggest": { "disaster": "removed_member", "device": "tom", "step": 7 }
+    }
+  ]
+}

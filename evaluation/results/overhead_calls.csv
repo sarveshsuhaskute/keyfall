@@ -1,0 +1,9 @@
+operation,plain_us,recorded_us,added_us
+X25519 exchange,24.2,39.5,15.3
+Ed25519 sign,24.1,33.7,9.6
+HKDF,2.0,15.3,13.3
+HMAC,1.0,11.8,10.9
+SHA-256,0.8,9.8,9.1
+Scrypt (n=2^14),44602.2,33058.8,-11543.4
+AES-GCM encrypt,1.7,81.8,80.1
+ChaCha20-Poly1305 encrypt,2.0,93.7,91.6

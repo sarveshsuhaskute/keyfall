@@ -1,0 +1,17 @@
+{
+  "id": "agefiles",
+  "name": "age file encryption",
+  "about": "Third-party tool, not written for KeyFall: the age command from PyPI, used unmodified and without any KeyFall calls.",
+  "command": ["{python}", "-m", "labs.agefiles.main", "--scenario", "{scenario}", "--options", "{options}"],
+  "weak_options": {},
+  "weaknesses": [],
+  "fixes": [],
+  "scenarios": [
+    {
+      "id": "three_files",
+      "name": "Three encrypted files",
+      "about": "Alice encrypts two files for Bob and one for Carol with the age command, and mails them.",
+      "suggest": { "disaster": "stolen_device", "device": "bob", "step": 5 }
+    }
+  ]
+}

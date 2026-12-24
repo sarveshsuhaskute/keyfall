@@ -1,0 +1,17 @@
+{
+  "id": "ratchet",
+  "name": "DoubleRatchet library",
+  "about": "Third-party code, not written for KeyFall: the DoubleRatchet package from PyPI, used unmodified.",
+  "command": ["{python}", "-m", "labs.ratchet.main", "--scenario", "{scenario}", "--options", "{options}"],
+  "weak_options": {},
+  "weaknesses": [],
+  "fixes": [],
+  "scenarios": [
+    {
+      "id": "two_friends",
+      "name": "Two friends chat",
+      "about": "Alice and Bob take turns. Each reply brings a fresh Diffie-Hellman key.",
+      "suggest": { "disaster": "stolen_device", "device": "bob", "step": 5 }
+    }
+  ]
+}

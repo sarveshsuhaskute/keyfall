@@ -1,0 +1,65 @@
+case,item,truth,KeyFall,Time ignored,Rule checker,attack_read_it,proof_agrees,prediction_only,healing_expected,healing_found
+static_key,m1,READABLE,READABLE,READABLE,READABLE,True,True,False,never,never
+static_key,m2,READABLE,READABLE,READABLE,READABLE,True,True,False,never,never
+static_key,m3,READABLE,READABLE,READABLE,READABLE,True,True,False,never,never
+server_in_the_middle,m1,READABLE,READABLE,READABLE,READABLE,True,True,False,never,never
+server_in_the_middle,m2,READABLE,READABLE,READABLE,READABLE,True,True,False,never,never
+forward_ratchet_deleted,m1,NOT REACHABLE,NOT REACHABLE,READABLE,NOT REACHABLE,False,True,False,never,never
+forward_ratchet_deleted,m2,NOT REACHABLE,NOT REACHABLE,READABLE,NOT REACHABLE,False,True,False,never,never
+forward_ratchet_deleted,m3,READABLE,READABLE,READABLE,NOT REACHABLE,True,True,False,never,never
+forward_ratchet_deleted,m4,READABLE,READABLE,READABLE,NOT REACHABLE,True,True,False,never,never
+forward_ratchet_kept,m1,READABLE,READABLE,READABLE,NOT REACHABLE,True,True,False,never,never
+forward_ratchet_kept,m2,READABLE,READABLE,READABLE,NOT REACHABLE,True,True,False,never,never
+forward_ratchet_kept,m3,READABLE,READABLE,READABLE,NOT REACHABLE,True,True,False,never,never
+forward_ratchet_kept,m4,READABLE,READABLE,READABLE,NOT REACHABLE,True,True,False,never,never
+dh_healing,m1,READABLE,READABLE,READABLE,READABLE,True,True,False,healed,healed
+dh_healing,m2,READABLE,READABLE,READABLE,READABLE,True,True,False,healed,healed
+dh_healing,m3,NOT REACHABLE,NOT REACHABLE,READABLE,READABLE,False,True,False,healed,healed
+dh_healing,m4,NOT REACHABLE,NOT REACHABLE,READABLE,READABLE,False,True,False,healed,healed
+dh_one_side_static,m1,READABLE,READABLE,READABLE,NOT REACHABLE,True,True,False,never,never
+dh_one_side_static,m2,READABLE,READABLE,READABLE,NOT REACHABLE,True,True,False,never,never
+dh_both_deleted,m1,NOT REACHABLE,NOT REACHABLE,READABLE,NOT REACHABLE,False,True,False,immediate,immediate
+dh_both_deleted,m2,NOT REACHABLE,NOT REACHABLE,READABLE,NOT REACHABLE,False,True,False,immediate,immediate
+wrapped_key,f1,READABLE,READABLE,READABLE,NOT REACHABLE,True,True,False,no_data,no_data
+wrapped_twice,f1,READABLE,READABLE,READABLE,NOT REACHABLE,True,True,False,no_data,no_data
+wrapped_for_someone_else,f1,NOT REACHABLE,NOT REACHABLE,NOT REACHABLE,NOT REACHABLE,False,True,False,no_data,no_data
+two_inputs_one_stolen,m1,NOT REACHABLE,NOT REACHABLE,NOT REACHABLE,NOT REACHABLE,False,True,False,no_data,no_data
+two_inputs_both_stolen,m1,READABLE,READABLE,READABLE,NOT REACHABLE,True,True,False,no_data,no_data
+root_key_mix,m1,READABLE,READABLE,READABLE,NOT REACHABLE,True,True,False,immediate,immediate
+root_key_mix,m2,NOT REACHABLE,NOT REACHABLE,READABLE,NOT REACHABLE,False,True,False,immediate,immediate
+xor_shares,m1,NOT REACHABLE,NOT REACHABLE,NOT REACHABLE,NOT REACHABLE,False,True,False,no_data,no_data
+deleted_before_theft,m1,NOT REACHABLE,NOT REACHABLE,READABLE,NOT REACHABLE,False,True,False,no_data,no_data
+deleted_before_theft,m2,READABLE,READABLE,READABLE,NOT REACHABLE,True,True,False,no_data,no_data
+deleted_after_theft,m1,READABLE,READABLE,READABLE,NOT REACHABLE,True,True,False,no_data,no_data
+one_way_derivation,f1,READABLE,READABLE,READABLE,NOT REACHABLE,True,True,False,immediate,immediate
+one_way_derivation,f2,NOT REACHABLE,NOT REACHABLE,NOT REACHABLE,NOT REACHABLE,False,True,False,immediate,immediate
+one_way_derivation,f3,NOT REACHABLE,NOT REACHABLE,NOT REACHABLE,NOT REACHABLE,False,True,False,immediate,immediate
+removed_without_rekey,m1,READABLE,READABLE,READABLE,READABLE,True,True,False,never,never
+removed_without_rekey,m2,READABLE,READABLE,READABLE,READABLE,True,True,False,never,never
+removed_without_rekey,m3,READABLE,READABLE,READABLE,READABLE,True,True,False,never,never
+removed_with_rekey,m1,READABLE,READABLE,READABLE,NOT REACHABLE,True,True,False,immediate,immediate
+removed_with_rekey,m2,NOT REACHABLE,NOT REACHABLE,NOT REACHABLE,READABLE,False,True,False,immediate,immediate
+removed_with_rekey,m3,NOT REACHABLE,NOT REACHABLE,NOT REACHABLE,READABLE,False,True,False,immediate,immediate
+unknown_origin,m1,UNKNOWN,UNKNOWN,UNKNOWN,READABLE,False,True,False,no_data,no_data
+unknown_origin_but_stolen,m1,READABLE,READABLE,READABLE,NOT REACHABLE,True,True,False,no_data,no_data
+link_cannot_be_repeated,m1,UNKNOWN,UNKNOWN,UNKNOWN,NOT REACHABLE,False,True,False,no_data,no_data
+ciphertext_not_captured,m1,UNKNOWN,UNKNOWN,UNKNOWN,NOT REACHABLE,False,True,False,no_data,no_data
+hard_coded_key,m1,READABLE,READABLE,READABLE,READABLE,True,True,False,no_data,no_data
+broken_curve,m1,READABLE,READABLE,READABLE,NOT REACHABLE,True,True,False,immediate,immediate
+broken_curve,m2,NOT REACHABLE,NOT REACHABLE,NOT REACHABLE,NOT REACHABLE,False,True,False,immediate,immediate
+passphrase_backup,b1,NOT REACHABLE,NOT REACHABLE,NOT REACHABLE,NOT REACHABLE,False,True,False,no_data,no_data
+same_text_twice,m1,READABLE,READABLE,READABLE,NOT REACHABLE,True,True,False,immediate,immediate
+same_text_twice,m2,NOT REACHABLE,NOT REACHABLE,NOT REACHABLE,NOT REACHABLE,False,True,False,immediate,immediate
+message_inside_backup,m1,READABLE,READABLE,READABLE,NOT REACHABLE,True,True,False,no_data,no_data
+message_inside_backup,b1,READABLE,READABLE,READABLE,NOT REACHABLE,True,True,False,no_data,no_data
+hybrid_survives_broken_curve,m1,NOT REACHABLE,NOT REACHABLE,NOT REACHABLE,NOT REACHABLE,False,True,False,no_data,no_data
+kem_private_key_stolen,m1,READABLE,READABLE,READABLE,NOT REACHABLE,True,True,False,no_data,no_data
+fernet_key_stolen,m1,READABLE,READABLE,READABLE,NOT REACHABLE,True,True,False,no_data,no_data
+key_saved_as_latin1_text,m1,READABLE,READABLE,READABLE,NOT REACHABLE,True,True,False,no_data,no_data
+saved_state_not_understood,m1,UNKNOWN,UNKNOWN,UNKNOWN,NOT REACHABLE,False,True,False,no_data,no_data
+active_with_stolen_signing_key,m1,READABLE,READABLE,READABLE,NOT REACHABLE,False,True,True,never,never
+active_without_signing_key,m1,NOT REACHABLE,NOT REACHABLE,READABLE,NOT REACHABLE,False,True,False,immediate,immediate
+active_without_any_signature,m1,UNKNOWN,UNKNOWN,READABLE,NOT REACHABLE,False,True,True,unknown,unknown
+counter_based_derivation,m1,READABLE,READABLE,READABLE,NOT REACHABLE,True,True,False,no_data,no_data
+padded_text_copied_into_backup,m1,READABLE,READABLE,READABLE,NOT REACHABLE,True,True,False,no_data,no_data
+padded_text_copied_into_backup,b1,READABLE,READABLE,READABLE,NOT REACHABLE,True,True,False,no_data,no_data

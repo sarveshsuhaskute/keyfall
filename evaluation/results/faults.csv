@@ -1,0 +1,15 @@
+fault,what,noticed_by_attack,noticed_by_answers
+no_dh,Diffie-Hellman rule missing,2615,5
+no_kem,ML-KEM rule missing,391,1
+no_hkdf,HKDF rule missing,3388,8
+no_hmac,HMAC rule missing,2621,7
+no_scrypt,Scrypt rule missing,26,0
+no_decrypt,Decrypt rule missing,13494,42
+no_extract,Keys inside messages not followed,2020,3
+no_break,Broken X25519 has no effect,1387,1
+backwards,One-way steps also run backwards,1021,4
+one_input,One input is enough for every step,912,3
+never_delete,Deleted keys are still counted,1475,5
+forget_storage,Stolen device counts as empty,5520,39
+no_traffic,Captured traffic is ignored,13486,41
+unknown_is_safe,UNKNOWN is reported as safe,0,4

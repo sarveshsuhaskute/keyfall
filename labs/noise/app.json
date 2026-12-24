@@ -1,0 +1,42 @@
+{
+  "id": "noise",
+  "name": "Noise protocol library",
+  "about": "Third-party code, not written for KeyFall: the noiseprotocol package from PyPI, used unmodified. WireGuard is built on the same framework.",
+  "command": [
+    "{python}",
+    "-m",
+    "labs.noise.main",
+    "--scenario",
+    "{scenario}",
+    "--options",
+    "{options}"
+  ],
+  "weak_options": {
+    "pattern": "N"
+  },
+  "weaknesses": [
+    "The one-way N pattern has no forward secrecy for the receiver"
+  ],
+  "fixes": [
+    {
+      "id": "forward_secret_handshake",
+      "name": "Use the XX handshake",
+      "about": "Both sides add a fresh key to every session, so the long-term keys alone open nothing.",
+      "options": {
+        "pattern": "XX"
+      }
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "readings",
+      "name": "Sensor readings",
+      "about": "A sensor sends readings to a gateway in three sessions.",
+      "suggest": {
+        "disaster": "leaked_server",
+        "device": "gateway",
+        "step": 4
+      }
+    }
+  ]
+}

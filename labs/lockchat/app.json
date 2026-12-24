@@ -1,0 +1,75 @@
+{
+  "id": "lockchat",
+  "name": "LockChat",
+  "about": "End-to-end encrypted group chat. Each user is a separate process.",
+  "command": ["{python}", "-m", "labs.lockchat.main", "--scenario", "{scenario}", "--options", "{options}"],
+  "weak_options": {
+    "rekey_on_remove": false,
+    "ratchet": "static",
+    "fresh_dh_every": 0,
+    "backup": "server_key",
+    "hybrid": false,
+    "pad": false
+  },
+  "weaknesses": [
+    "The group key stays the same after a member is removed",
+    "Message keys are never moved forward and old keys are never deleted",
+    "No fresh Diffie-Hellman secret is ever added",
+    "The backup key can be recovered with a key held by the server",
+    "Key exchange depends on X25519 alone"
+  ],
+  "fixes": [
+    {
+      "id": "rekey_on_remove",
+      "name": "New group key on removal",
+      "about": "When a member leaves, make a new random group key and send it only to those who stay.",
+      "options": { "rekey_on_remove": true }
+    },
+    {
+      "id": "forward_keys",
+      "name": "Move keys forward and delete old ones",
+      "about": "Derive a new message key for each message with a one-way step, then delete the old key.",
+      "options": { "ratchet": "forward" }
+    },
+    {
+      "id": "fresh_dh",
+      "name": "Fresh Diffie-Hellman every 4 messages",
+      "about": "Every member publishes a new X25519 key, and a new group key is sent to those keys.",
+      "options": { "fresh_dh_every": 4 }
+    },
+    {
+      "id": "passphrase_backup",
+      "name": "Passphrase backup with Scrypt",
+      "about": "Make the backup key from a strong passphrase. The server keeps nothing that can recover it.",
+      "options": { "backup": "passphrase" }
+    },
+    {
+      "id": "hybrid_exchange",
+      "name": "Hybrid post-quantum key exchange",
+      "about": "Use X25519 and ML-KEM-768 together. An attacker must break both to get a key.",
+      "options": { "hybrid": true }
+    }
+  ],
+  "network_fixes": [
+    {
+      "id": "pad_messages",
+      "name": "Pad messages to one size",
+      "about": "Fill every message up to 256 bytes before encrypting, so its size says nothing about its length.",
+      "options": { "pad": true }
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "group_life",
+      "name": "Life of a group",
+      "about": "Four members chat, one joins, one is removed, and backups are made.",
+      "suggest": { "disaster": "stolen_device", "device": "bob", "step": 13 }
+    },
+    {
+      "id": "two_removals",
+      "name": "Two removals",
+      "about": "Two members are removed at different times. A shorter run without a new member.",
+      "suggest": { "disaster": "removed_member", "device": "carol", "step": 8 }
+    }
+  ]
+}

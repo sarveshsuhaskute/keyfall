@@ -1,0 +1,468 @@
+{
+ "made": "2026-12-24 14:19",
+ "quick": false,
+ "machine": "Darwin arm64, Python 3.12.14",
+ "scores": {
+  "Tiny protocols": {
+   "KeyFall": {
+    "items": 64,
+    "correct": 64,
+    "missed": 0,
+    "false": 0,
+    "unsure": 0,
+    "other": 0
+   },
+   "Time ignored": {
+    "items": 64,
+    "correct": 54,
+    "missed": 0,
+    "false": 10,
+    "unsure": 0,
+    "other": 0
+   },
+   "Rule checker": {
+    "items": 64,
+    "correct": 27,
+    "missed": 28,
+    "false": 5,
+    "unsure": 0,
+    "other": 4
+   }
+  },
+  "Random graphs": {
+   "KeyFall": {
+    "items": 28217,
+    "correct": 28217,
+    "missed": 0,
+    "false": 0,
+    "unsure": 0,
+    "other": 0
+   },
+   "Time ignored": {
+    "items": 28217,
+    "correct": 24277,
+    "missed": 0,
+    "false": 3888,
+    "unsure": 52,
+    "other": 0
+   },
+   "Rule checker": {
+    "items": 28217,
+    "correct": 11130,
+    "missed": 2021,
+    "false": 13888,
+    "unsure": 0,
+    "other": 1178
+   }
+  },
+  "Demo apps": {
+   "KeyFall": {
+    "items": 24813,
+    "correct": 24804,
+    "missed": 0,
+    "false": 0,
+    "unsure": 9,
+    "other": 0
+   },
+   "Time ignored": {
+    "items": 24813,
+    "correct": 19948,
+    "missed": 0,
+    "false": 4856,
+    "unsure": 9,
+    "other": 0
+   },
+   "Rule checker": {
+    "items": 24813,
+    "correct": 14871,
+    "missed": 5813,
+    "false": 4129,
+    "unsure": 0,
+    "other": 0
+   }
+  }
+ },
+ "cases": {
+  "Tiny protocols": 38,
+  "Random graphs": 5000,
+  "Demo apps": 1416
+ },
+ "healing_correct": 38,
+ "proof_mismatches": 0,
+ "prediction_only": 2,
+ "faults": [
+  {
+   "fault": "no_dh",
+   "what": "Diffie-Hellman rule missing",
+   "noticed_by_attack": 2615,
+   "noticed_by_answers": 5
+  },
+  {
+   "fault": "no_kem",
+   "what": "ML-KEM rule missing",
+   "noticed_by_attack": 391,
+   "noticed_by_answers": 1
+  },
+  {
+   "fault": "no_hkdf",
+   "what": "HKDF rule missing",
+   "noticed_by_attack": 3388,
+   "noticed_by_answers": 8
+  },
+  {
+   "fault": "no_hmac",
+   "what": "HMAC rule missing",
+   "noticed_by_attack": 2621,
+   "noticed_by_answers": 7
+  },
+  {
+   "fault": "no_scrypt",
+   "what": "Scrypt rule missing",
+   "noticed_by_attack": 26,
+   "noticed_by_answers": 0
+  },
+  {
+   "fault": "no_decrypt",
+   "what": "Decrypt rule missing",
+   "noticed_by_attack": 13494,
+   "noticed_by_answers": 42
+  },
+  {
+   "fault": "no_extract",
+   "what": "Keys inside messages not followed",
+   "noticed_by_attack": 2020,
+   "noticed_by_answers": 3
+  },
+  {
+   "fault": "no_break",
+   "what": "Broken X25519 has no effect",
+   "noticed_by_attack": 1387,
+   "noticed_by_answers": 1
+  },
+  {
+   "fault": "backwards",
+   "what": "One-way steps also run backwards",
+   "noticed_by_attack": 1021,
+   "noticed_by_answers": 4
+  },
+  {
+   "fault": "one_input",
+   "what": "One input is enough for every step",
+   "noticed_by_attack": 912,
+   "noticed_by_answers": 3
+  },
+  {
+   "fault": "never_delete",
+   "what": "Deleted keys are still counted",
+   "noticed_by_attack": 1475,
+   "noticed_by_answers": 5
+  },
+  {
+   "fault": "forget_storage",
+   "what": "Stolen device counts as empty",
+   "noticed_by_attack": 5520,
+   "noticed_by_answers": 39
+  },
+  {
+   "fault": "no_traffic",
+   "what": "Captured traffic is ignored",
+   "noticed_by_attack": 13486,
+   "noticed_by_answers": 41
+  },
+  {
+   "fault": "unknown_is_safe",
+   "what": "UNKNOWN is reported as safe",
+   "noticed_by_attack": 0,
+   "noticed_by_answers": 4
+  }
+ ],
+ "linter": [
+  {
+   "app": "lockchat",
+   "all_findings": 0,
+   "crypto_findings": 0,
+   "tests": ""
+  },
+  {
+   "app": "lockshare",
+   "all_findings": 0,
+   "crypto_findings": 0,
+   "tests": ""
+  }
+ ],
+ "network": [
+  {
+   "app": "lockchat",
+   "tls": "TLS 1.3",
+   "key_exchange": "X25519MLKEM768",
+   "app_data_searched": 153,
+   "visible_on_wire": 0,
+   "items": 21,
+   "sizes_learned_on_wire": 21,
+   "messages": 19,
+   "exact_length_at_server": 19,
+   "different_sizes": 17,
+   "app_bytes": 44388,
+   "wire_bytes": 68837
+  },
+  {
+   "app": "lockchat + padding",
+   "tls": "TLS 1.3",
+   "key_exchange": "X25519MLKEM768",
+   "app_data_searched": 153,
+   "visible_on_wire": 0,
+   "items": 21,
+   "sizes_learned_on_wire": 21,
+   "messages": 19,
+   "exact_length_at_server": 0,
+   "different_sizes": 1,
+   "app_bytes": 70012,
+   "wire_bytes": 94458
+  },
+  {
+   "app": "lockshare",
+   "tls": "TLS 1.3",
+   "key_exchange": "X25519MLKEM768",
+   "app_data_searched": 69,
+   "visible_on_wire": 0,
+   "items": 11,
+   "sizes_learned_on_wire": 11,
+   "messages": 0,
+   "exact_length_at_server": 0,
+   "different_sizes": 0,
+   "app_bytes": 62968,
+   "wire_bytes": 82757
+  },
+  {
+   "app": "noise",
+   "tls": "TLS 1.3",
+   "key_exchange": "X25519MLKEM768",
+   "app_data_searched": 16,
+   "visible_on_wire": 0,
+   "items": 6,
+   "sizes_learned_on_wire": 6,
+   "messages": 6,
+   "exact_length_at_server": 6,
+   "different_sizes": 4,
+   "app_bytes": 2634,
+   "wire_bytes": 11288
+  },
+  {
+   "app": "ratchet",
+   "tls": "TLS 1.3",
+   "key_exchange": "X25519MLKEM768",
+   "app_data_searched": 30,
+   "visible_on_wire": 0,
+   "items": 10,
+   "sizes_learned_on_wire": 10,
+   "messages": 10,
+   "exact_length_at_server": 0,
+   "different_sizes": 3,
+   "app_bytes": 7299,
+   "wire_bytes": 16083
+  },
+  {
+   "app": "agefiles",
+   "tls": "TLS 1.3",
+   "key_exchange": "X25519MLKEM768",
+   "app_data_searched": 3,
+   "visible_on_wire": 0,
+   "items": 3,
+   "sizes_learned_on_wire": 3,
+   "messages": 0,
+   "exact_length_at_server": 0,
+   "different_sizes": 0,
+   "app_bytes": 1212,
+   "wire_bytes": 5182
+  }
+ ],
+ "calls": [
+  {
+   "operation": "X25519 exchange",
+   "plain_us": 24.2,
+   "recorded_us": 39.5,
+   "added_us": 15.3
+  },
+  {
+   "operation": "Ed25519 sign",
+   "plain_us": 24.1,
+   "recorded_us": 33.7,
+   "added_us": 9.6
+  },
+  {
+   "operation": "HKDF",
+   "plain_us": 2.0,
+   "recorded_us": 15.3,
+   "added_us": 13.3
+  },
+  {
+   "operation": "HMAC",
+   "plain_us": 1.0,
+   "recorded_us": 11.8,
+   "added_us": 10.9
+  },
+  {
+   "operation": "SHA-256",
+   "plain_us": 0.8,
+   "recorded_us": 9.8,
+   "added_us": 9.1
+  },
+  {
+   "operation": "Scrypt (n=2^14)",
+   "plain_us": 44602.2,
+   "recorded_us": 33058.8,
+   "added_us": -11543.4
+  },
+  {
+   "operation": "AES-GCM encrypt",
+   "plain_us": 1.7,
+   "recorded_us": 81.8,
+   "added_us": 80.1
+  },
+  {
+   "operation": "ChaCha20-Poly1305 encrypt",
+   "plain_us": 2.0,
+   "recorded_us": 93.7,
+   "added_us": 91.6
+  }
+ ],
+ "scaling": [
+  {
+   "messages": 100,
+   "nodes": 701,
+   "edges": 500,
+   "build_ms": 2.23,
+   "analyze_ms": 0.62
+  },
+  {
+   "messages": 300,
+   "nodes": 2101,
+   "edges": 1500,
+   "build_ms": 35.71,
+   "analyze_ms": 2.48
+  },
+  {
+   "messages": 1000,
+   "nodes": 7001,
+   "edges": 5000,
+   "build_ms": 149.81,
+   "analyze_ms": 31.44
+  },
+  {
+   "messages": 3000,
+   "nodes": 21001,
+   "edges": 15000,
+   "build_ms": 690.73,
+   "analyze_ms": 90.67
+  },
+  {
+   "messages": 10000,
+   "nodes": 70001,
+   "edges": 50000,
+   "build_ms": 1670.51,
+   "analyze_ms": 630.0
+  }
+ ],
+ "apps": {
+  "lockchat": {
+   "plain": 0.725,
+   "recorded": 1.391
+  },
+  "lockshare": {
+   "plain": 0.422,
+   "recorded": 1.128
+  }
+ },
+ "graph_sizes": {
+  "noise": {
+   "recorded_steps": [
+    176,
+    322
+   ],
+   "nodes": [
+    88,
+    167
+   ],
+   "edges": [
+    105,
+    224
+   ],
+   "messages": [
+    40,
+    60
+   ]
+  },
+  "ratchet": {
+   "recorded_steps": [
+    407,
+    407
+   ],
+   "nodes": [
+    206,
+    206
+   ],
+   "edges": [
+    249,
+    249
+   ],
+   "messages": [
+    46,
+    46
+   ]
+  },
+  "lockshare": {
+   "recorded_steps": [
+    271,
+    610
+   ],
+   "nodes": [
+    151,
+    338
+   ],
+   "edges": [
+    109,
+    308
+   ],
+   "messages": [
+    194,
+    342
+   ]
+  },
+  "agefiles": {
+   "recorded_steps": [
+    84,
+    84
+   ],
+   "nodes": [
+    60,
+    60
+   ],
+   "edges": [
+    55,
+    55
+   ],
+   "messages": [
+    6,
+    6
+   ]
+  },
+  "lockchat": {
+   "recorded_steps": [
+    340,
+    1327
+   ],
+   "nodes": [
+    162,
+    618
+   ],
+   "edges": [
+    99,
+    466
+   ],
+   "messages": [
+    110,
+    338
+   ]
+  }
+ }
+}
